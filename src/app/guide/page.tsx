@@ -66,9 +66,13 @@ export default function GuidePage() {
         <CardContent className="space-y-3 text-sm text-muted-foreground">
           <p>
             NeetCode&apos;s GitHub integration stores each accepted submission as a
-            numbered file inside a problem folder. The league parser also supports
-            common alternate layouts (by difficulty or flat filenames) but the
-            official structure is the most reliable.
+            numbered file inside a problem folder (for example{" "}
+            <code className="rounded bg-muted px-1 py-0.5 text-xs">
+              duplicate-integer
+            </code>{" "}
+            for Contains Duplicate). The league maps those folder names to the
+            NeetCode 150 catalog. Bulk-sync past solutions from NeetCode before or
+            after you register—they all count once your repo is linked.
           </p>
           <pre className="overflow-x-auto rounded-lg bg-muted p-4 text-xs text-foreground">
 {`<topic-folder>/

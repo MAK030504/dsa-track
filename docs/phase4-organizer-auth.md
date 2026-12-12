@@ -2,7 +2,7 @@
 
 Organizers sign in at **`/admin`** with **Google**. Access is controlled only by **`ORGANIZER_EMAILS`** — any email domain (Gmail, Outlook, `@giki.edu.pk`, etc.).
 
-Participant **registration** still requires `@giki.edu.pk` on `/register`; that rule is separate from admin login.
+Participant **registration** accepts any valid email on `/register`; organizers still approve each entry.
 
 ## Environment variables
 

@@ -39,12 +39,6 @@ export async function POST(request: Request) {
   }
 
   const data = parsed.data;
-  if (!data.email.toLowerCase().endsWith("@giki.edu.pk")) {
-    return Response.json(
-      { error: "Please register with your @giki.edu.pk email address." },
-      { status: 400 },
-    );
-  }
 
   if (
     !data.repositoryUrl

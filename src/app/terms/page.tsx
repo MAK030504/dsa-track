@@ -45,8 +45,7 @@ export default function TermsPage() {
         <h2 className="text-lg font-semibold">3. Eligibility and registration</h2>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            Registration requires a valid <code>@giki.edu.pk</code> email address
-            unless organizers announce otherwise.
+            Registration requires a valid email address you can be reached at.
           </li>
           <li>
             You must provide accurate information and a{" "}

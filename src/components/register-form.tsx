@@ -69,8 +69,8 @@ export function RegisterForm() {
         <Input id="displayName" name="displayName" required />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="email">GIKI email</Label>
-        <Input id="email" name="email" type="email" required placeholder="you@giki.edu.pk" />
+        <Label htmlFor="email">Email</Label>
+        <Input id="email" name="email" type="email" required placeholder="you@example.com" />
       </div>
       <div className="space-y-2">
         <Label htmlFor="githubUsername">GitHub username</Label>

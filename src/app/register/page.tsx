@@ -7,7 +7,7 @@ export default function RegisterPage() {
       <div className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Join the league</h1>
         <p className="text-muted-foreground">
-          Register once with your GIKI email and public NeetCode-synced GitHub
+          Register once with your email and public NeetCode-synced GitHub
           repository. Organizers approve new entries before they appear on the
           leaderboard.
         </p>

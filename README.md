@@ -62,7 +62,7 @@ Share `/guide` and `/register` with participants. They must:
 
 1. Enable NeetCode GitHub sync (accepted-only recommended).
 2. Keep the generated repository **public**.
-3. Register with `@giki.edu.pk` email and the repo URL.
+3. Register with your email and the repo URL.
 
 Organizers approve entries at `/admin`, then sync runs on the schedule or manually.
 

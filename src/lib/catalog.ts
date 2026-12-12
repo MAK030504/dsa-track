@@ -1,13 +1,7 @@
 import catalog from "@/data/neetcode-150.json";
+import githubFolderAliases from "@/data/neetcode-github-aliases.json";
 import type { CatalogProblem, Difficulty } from "@/lib/types";
 import { pointsForDifficulty } from "@/lib/scoring";
-
-const catalogMap = new Map<string, CatalogProblem>();
-
-for (const entry of catalog as CatalogProblem[]) {
-  catalogMap.set(entry.slug, entry);
-  catalogMap.set(normalizeSlug(entry.slug), entry);
-}
 
 function normalizeSlug(slug: string): string {
   return slug
@@ -17,9 +11,27 @@ function normalizeSlug(slug: string): string {
     .replace(/[^a-z0-9-]/g, "");
 }
 
+const folderAliasMap = new Map<string, string>(
+  Object.entries(githubFolderAliases).map(([folder, slug]) => [
+    normalizeSlug(folder),
+    slug,
+  ]),
+);
+
+const catalogMap = new Map<string, CatalogProblem>();
+
+for (const entry of catalog as CatalogProblem[]) {
+  catalogMap.set(entry.slug, entry);
+  catalogMap.set(normalizeSlug(entry.slug), entry);
+}
+
 export function lookupCatalogSlug(raw: string): CatalogProblem | null {
   const normalized = normalizeSlug(raw);
-  return catalogMap.get(normalized) ?? null;
+  const direct = catalogMap.get(normalized);
+  if (direct) return direct;
+  const aliased = folderAliasMap.get(normalized);
+  if (aliased) return catalogMap.get(normalizeSlug(aliased)) ?? null;
+  return null;
 }
 
 export function resolveProblemFromPath(path: string): {
@@ -44,6 +56,13 @@ export function resolveProblemFromPath(path: string): {
   let slugCandidate = "";
   for (let i = segments.length - 1; i >= 0; i--) {
     const seg = segments[i]!;
+    if (/^submission-\d+/i.test(seg) && i > 0) {
+      const parent = normalizeSlug(segments[i - 1]!);
+      if (parent.length >= 3) {
+        slugCandidate = parent;
+        break;
+      }
+    }
     const base = seg.replace(/^submission-\d+/i, "").replace(/\.[a-z0-9]+$/i, "");
     if (!base || base.toLowerCase() === "readme.md") continue;
     const normalized = normalizeSlug(base);
