@@ -1,38 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export function OrganizerLogin({
-  loginConfigured,
+  googleConfigured,
 }: {
-  loginConfigured: boolean;
+  googleConfigured: boolean;
 }) {
-  const [email, setEmail] = useState("");
-  const [secret, setSecret] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-    const res = await fetch("/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, secret }),
-    });
-    const data = (await res.json()) as { error?: string };
-    setLoading(false);
-    if (!res.ok) {
-      setError(data.error ?? "Login failed.");
-      return;
-    }
-    window.location.reload();
-  }
+  const searchParams = useSearchParams();
+  const error = searchParams.get("error");
 
   return (
     <Card className="max-w-md">
@@ -40,47 +19,36 @@ export function OrganizerLogin({
         <CardTitle>Organizer sign-in</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4 text-sm text-muted-foreground">
-        {!loginConfigured ? (
+        {error === "AccessDenied" && (
+          <Alert variant="destructive">
+            <AlertDescription>
+              Your Google account is not on the organizer list. Ask a club lead to
+              add your email to <code>ORGANIZER_EMAILS</code> on the server.
+            </AlertDescription>
+          </Alert>
+        )}
+        {!googleConfigured ? (
           <p>
-            The server has no <code>ORGANIZER_SECRET</code> yet. On Vercel, add
-            that variable, then sign in with your{" "}
-            <code>@giki.edu.pk</code> email listed in{" "}
-            <code>ORGANIZER_EMAILS</code>.
+            Google sign-in is not configured yet. Set <code>AUTH_GOOGLE_ID</code>,{" "}
+            <code>AUTH_GOOGLE_SECRET</code>, and <code>AUTH_SECRET</code> in the
+            environment (see <code>docs/phase4-organizer-auth.md</code>).
           </p>
         ) : (
           <>
             <p>
-              Use your <code>@giki.edu.pk</code> email (must appear in{" "}
-              <code>ORGANIZER_EMAILS</code>) and the club organizer password.
+              Sign in with Google using an email listed in{" "}
+              <code>ORGANIZER_EMAILS</code> (any domain).
             </p>
-            <form onSubmit={onSubmit} className="space-y-3">
-              <div className="space-y-1">
-                <Label htmlFor="organizer-email">Email</Label>
-                <Input
-                  id="organizer-email"
-                  type="email"
-                  autoComplete="username"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-              <div className="space-y-1">
-                <Label htmlFor="organizer-secret">Organizer password</Label>
-                <Input
-                  id="organizer-secret"
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                  value={secret}
-                  onChange={(e) => setSecret(e.target.value)}
-                />
-              </div>
-              {error && <p className="text-destructive">{error}</p>}
-              <Button type="submit" disabled={loading} className="w-full">
-                {loading ? "Signing in…" : "Sign in"}
-              </Button>
-            </form>
+            <Button
+              type="button"
+              className="w-full"
+              onClick={() => {
+                window.location.href =
+                  "/api/auth/signin/google?callbackUrl=/admin";
+              }}
+            >
+              Continue with Google
+            </Button>
           </>
         )}
       </CardContent>

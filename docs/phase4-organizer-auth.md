@@ -1,30 +1,45 @@
-# Phase 4 — Organizer authentication (Vercel)
+# Phase 4 — Organizer authentication
 
-Club leads sign in at **`/admin`** without Cursor.
+Organizers sign in at **`/admin`** with **Google**. Access is controlled only by **`ORGANIZER_EMAILS`** — any email domain (Gmail, Outlook, `@giki.edu.pk`, etc.).
 
-## How it works
-
-1. Email must appear in **`ORGANIZER_EMAILS`** (comma-separated, lowercase on server).
-2. Password must match **`ORGANIZER_SECRET`** (shared club password, min 8 characters).
-3. On success, an **httpOnly** session cookie is set (7 days). Sign out clears it.
-4. **Cursor identity** still works locally when `ORGANIZER_SECRET` is unset and the dev identity shim is active.
-
-Cron sync is unchanged: `Authorization: Bearer <SYNC_CRON_SECRET>` on `POST /api/sync`.
+Participant **registration** still requires `@giki.edu.pk` on `/register`; that rule is separate from admin login.
 
 ## Environment variables
 
 | Variable | Required | Notes |
 | --- | --- | --- |
-| `ORGANIZER_EMAILS` | Yes | Who may sign in |
-| `ORGANIZER_SECRET` | Yes on Vercel | Distribute to organizers securely (1Password, etc.) |
-| `ORGANIZER_SESSION_SECRET` | No | Cookie HMAC key; defaults to `SYNC_CRON_SECRET` |
+| `ORGANIZER_EMAILS` | Yes | Comma-separated allowlist, e.g. `lead@gmail.com,vice@outlook.com` |
+| `AUTH_SECRET` | Yes | Random string; `openssl rand -base64 32` |
+| `AUTH_GOOGLE_ID` | Yes | Google OAuth client ID |
+| `AUTH_GOOGLE_SECRET` | Yes | Google OAuth client secret |
+| `SYNC_CRON_SECRET` | Yes (cron only) | GitHub Actions → `/api/sync` — not used for human login |
 
-## Vercel
+## Google Cloud setup
 
-Add **`ORGANIZER_SECRET`** in project settings, then redeploy. Share the password with organizers out of band.
+1. [Google Cloud Console](https://console.cloud.google.com/) → APIs & Services → **Credentials**.
+2. **Create OAuth client** → Web application.
+3. **Authorized JavaScript origins**
+   - `https://dsa-track-nine.vercel.app`
+   - `http://127.0.0.1:4317` (local)
+4. **Authorized redirect URIs**
+   - `https://dsa-track-nine.vercel.app/api/auth/callback/google`
+   - `http://127.0.0.1:4317/api/auth/callback/google`
+5. Copy **Client ID** and **Client secret** into Vercel as `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET`.
 
-## Security notes
+Add `AUTH_SECRET` on Vercel as well, then **redeploy**.
 
-- Use a long random `ORGANIZER_SECRET`; rotate if leaked.
-- Prefer individual emails in `ORGANIZER_EMAILS` only for current club leads.
-- For stricter auth later, replace this with Google/Microsoft OAuth restricted to `@giki.edu.pk`.
+## Local development
+
+```bash
+# .env.local
+AUTH_SECRET=<random>
+AUTH_GOOGLE_ID=<from-google-console>
+AUTH_GOOGLE_SECRET=<from-google-console>
+ORGANIZER_EMAILS=you@gmail.com
+```
+
+Without Google env vars, **Cursor dev identity** can still grant `/admin` when the simulated email is in `ORGANIZER_EMAILS`.
+
+## Add or remove organizers
+
+Update **`ORGANIZER_EMAILS`** on Vercel (or `.env.local`) and redeploy if needed. No password to share.

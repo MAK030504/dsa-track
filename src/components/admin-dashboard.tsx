@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -11,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { signOutOrganizer } from "@/app/admin/actions";
 import { OrganizerLogin } from "@/components/organizer-login";
 
 interface Participant {
@@ -26,11 +27,11 @@ interface Participant {
 export function AdminDashboard({
   isOrganizer,
   viewerEmail,
-  loginConfigured,
+  googleConfigured,
 }: {
   isOrganizer: boolean;
   viewerEmail: string | null;
-  loginConfigured: boolean;
+  googleConfigured: boolean;
 }) {
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [logs, setLogs] = useState<
@@ -91,13 +92,16 @@ export function AdminDashboard({
     await load();
   }
 
-  async function logout() {
-    await fetch("/api/admin/logout", { method: "POST" });
-    window.location.reload();
-  }
-
   if (!isOrganizer) {
-    return <OrganizerLogin loginConfigured={loginConfigured} />;
+    return (
+      <Suspense
+        fallback={
+          <p className="text-sm text-muted-foreground">Loading sign-in…</p>
+        }
+      >
+        <OrganizerLogin googleConfigured={googleConfigured} />
+      </Suspense>
+    );
   }
 
   return (
@@ -116,9 +120,11 @@ export function AdminDashboard({
             <Button onClick={runSync} disabled={loading}>
               Run full sync
             </Button>
-            <Button variant="outline" onClick={() => void logout()} disabled={loading}>
-              Sign out
-            </Button>
+            <form action={signOutOrganizer}>
+              <Button type="submit" variant="outline" disabled={loading}>
+                Sign out
+              </Button>
+            </form>
           </div>
         </CardHeader>
         {message && (

@@ -1,20 +1,12 @@
 import { headers } from "next/headers";
+import { auth } from "@/auth";
 import { getIdentity } from "../../cursor/identity";
-import { getOrganizerSessionEmail } from "./organizer-session";
-
-function organizerEmails(): Set<string> {
-  const raw = process.env.ORGANIZER_EMAILS ?? "";
-  return new Set(
-    raw
-      .split(",")
-      .map((e) => e.trim().toLowerCase())
-      .filter(Boolean),
-  );
-}
+import { organizerEmailAllowlist } from "./organizer-allowlist";
 
 export async function getViewerEmail(): Promise<string | null> {
-  const sessionEmail = await getOrganizerSessionEmail();
-  if (sessionEmail) return sessionEmail;
+  const session = await auth();
+  const oauthEmail = session?.user?.email?.trim().toLowerCase();
+  if (oauthEmail) return oauthEmail;
 
   const h = await headers();
   const identity = await getIdentity({ headers: h });
@@ -25,7 +17,7 @@ export async function getViewerEmail(): Promise<string | null> {
 export async function isOrganizer(): Promise<boolean> {
   const email = await getViewerEmail();
   if (!email) return false;
-  const allowed = organizerEmails();
+  const allowed = organizerEmailAllowlist();
   if (allowed.size === 0) return false;
   return allowed.has(email);
 }

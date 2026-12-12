@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { AdminDashboard } from "@/components/admin-dashboard";
 import { getViewerEmail, isOrganizer } from "@/lib/organizer";
-import { organizerPasswordConfigured } from "@/lib/organizer-session";
+import { googleAuthConfigured } from "@/auth";
 
 export async function AdminShell() {
   await connection();
@@ -13,7 +13,7 @@ export async function AdminShell() {
     <AdminDashboard
       isOrganizer={organizer}
       viewerEmail={viewerEmail}
-      loginConfigured={organizerPasswordConfigured()}
+      googleConfigured={googleAuthConfigured()}
     />
   );
 }

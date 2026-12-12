@@ -1,6 +1,9 @@
 # Phase 2 — Deploy on Vercel
 
-Production build verified locally (`npm run build`). Connect this GitHub repo to Vercel and set env vars from Neon (Phase 1).
+**Live production:** https://dsa-track-nine.vercel.app  
+**Vercel project:** `dsa-track` (`prj_QlhMFBBrKRdaycowJIOVDLNheCTI`) on team **mustafa-avais-kamals-projects**
+
+Production build verified locally (`npm run build`). Env vars are set on Vercel; GitHub Actions secrets `LEAGUE_SYNC_URL` and `SYNC_CRON_SECRET` are configured (Phase 3).
 
 ## 1. Push latest code
 
