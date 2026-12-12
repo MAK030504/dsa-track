@@ -1,6 +1,15 @@
-CREATE TYPE difficulty AS ENUM ('easy', 'medium', 'hard', 'unknown');
-CREATE TYPE registration_status AS ENUM ('pending', 'approved', 'rejected', 'suspended');
-CREATE TYPE sync_status AS ENUM ('running', 'success', 'error');
+DO $$ BEGIN
+  CREATE TYPE difficulty AS ENUM ('easy', 'medium', 'hard', 'unknown');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+DO $$ BEGIN
+  CREATE TYPE registration_status AS ENUM ('pending', 'approved', 'rejected', 'suspended');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+DO $$ BEGIN
+  CREATE TYPE sync_status AS ENUM ('running', 'success', 'error');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
 
 CREATE TABLE IF NOT EXISTS participants (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

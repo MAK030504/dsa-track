@@ -18,10 +18,11 @@ Automated competitive programming practice tracker for the Microsoft Club at GIK
 ## Stack
 
 - **Frontend:** Next.js (App Router), TypeScript, Tailwind, shadcn/ui
-- **Database:** PostgreSQL (Drizzle ORM). Published Cursor apps provision Postgres via `cursor-app.json`.
+- **Database:** PostgreSQL (Drizzle ORM) — [Neon](https://neon.tech) recommended
+- **Hosting:** [Vercel](https://vercel.com) (Next.js)
 - **Automation:** GitHub Actions workflow in `.github/workflows/sync-leaderboard.yml`
 
-> The original proposal referenced Supabase; this implementation uses PostgreSQL directly (compatible with Supabase Postgres, Neon, or Cursor-hosted Postgres) while keeping the same schema entities from the spec.
+> Postgres works on Neon, Supabase, Render, or any managed Postgres; see `docs/neon-phase1.md` and `docs/vercel-phase2.md`.
 
 ## Local development
 
@@ -42,21 +43,16 @@ Without `DATABASE_URL`, the app runs in **sample data mode** with a demo partici
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `GITHUB_TOKEN` | Optional PAT for higher GitHub API rate limits (server-only) |
-| `ORGANIZER_EMAILS` | Comma-separated organizer emails for the dashboard (Cursor sign-in) |
+| `ORGANIZER_EMAILS` | Comma-separated organizer emails for the dashboard (requires Phase 4 auth on Vercel) |
 | `SYNC_CRON_SECRET` | Bearer token for GitHub Actions / cron POSTs to `/api/sync` |
 | `LEAGUE_WEEK_STARTS_ON` | Optional `date-fns` week start (default Monday = `1`) |
 
-## Deployment (Cursor Grok Build)
+## Deployment (Neon + Vercel)
 
-1. Publish the app (Postgres is provisioned automatically).
-2. Run migrations once against the hosted database (from a machine with `DATABASE_URL`, or your CI):
-
-   ```bash
-   npm run db:migrate
-   ```
-
-3. Bind app secrets: `ORGANIZER_EMAILS`, `SYNC_CRON_SECRET`, and optionally `GITHUB_TOKEN`.
-4. Set GitHub repository secrets `LEAGUE_SYNC_URL` (your `/api/sync` URL) and `SYNC_CRON_SECRET`.
+1. **Database:** Create Neon Postgres, run `npm run db:migrate` once (`docs/neon-phase1.md`).
+2. **App:** Import the GitHub repo on Vercel; set `DATABASE_URL` (pooled), `SYNC_CRON_SECRET`, `ORGANIZER_EMAILS`, optional `GITHUB_TOKEN` (`docs/vercel-phase2.md`).
+3. **Cron:** GitHub repo secrets `LEAGUE_SYNC_URL` (`https://<app>/api/sync`) and `SYNC_CRON_SECRET`.
+4. **Admin on Vercel:** Organizer login still needs Phase 4 auth; automated sync does not.
 
 ## Participant onboarding
 
