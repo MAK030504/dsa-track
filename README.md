@@ -43,7 +43,9 @@ Without `DATABASE_URL`, the app runs in **sample data mode** with a demo partici
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `GITHUB_TOKEN` | Optional PAT for higher GitHub API rate limits (server-only) |
-| `ORGANIZER_EMAILS` | Comma-separated organizer emails for the dashboard (requires Phase 4 auth on Vercel) |
+| `ORGANIZER_EMAILS` | Comma-separated emails allowed to sign in at `/admin` |
+| `ORGANIZER_SECRET` | Shared organizer password for `/admin` sign-in (Vercel / production) |
+| `ORGANIZER_SESSION_SECRET` | Optional cookie signing key (defaults to `SYNC_CRON_SECRET`) |
 | `SYNC_CRON_SECRET` | Bearer token for GitHub Actions / cron POSTs to `/api/sync` |
 | `LEAGUE_WEEK_STARTS_ON` | Optional `date-fns` week start (default Monday = `1`) |
 
@@ -52,7 +54,7 @@ Without `DATABASE_URL`, the app runs in **sample data mode** with a demo partici
 1. **Database:** Create Neon Postgres, run `npm run db:migrate` once (`docs/neon-phase1.md`).
 2. **App:** Import the GitHub repo on Vercel; set `DATABASE_URL` (pooled), `SYNC_CRON_SECRET`, `ORGANIZER_EMAILS`, optional `GITHUB_TOKEN` (`docs/vercel-phase2.md`).
 3. **Cron:** GitHub repo secrets `LEAGUE_SYNC_URL` (`https://<app>/api/sync`) and `SYNC_CRON_SECRET`.
-4. **Admin on Vercel:** Organizer login still needs Phase 4 auth; automated sync does not.
+4. **Admin:** Sign in at `/admin` with an `ORGANIZER_EMAILS` address and `ORGANIZER_SECRET`.
 
 ## Participant onboarding
 

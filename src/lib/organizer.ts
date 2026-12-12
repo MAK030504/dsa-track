@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { getIdentity } from "../../cursor/identity";
+import { getOrganizerSessionEmail } from "./organizer-session";
 
 function organizerEmails(): Set<string> {
   const raw = process.env.ORGANIZER_EMAILS ?? "";
@@ -12,6 +13,9 @@ function organizerEmails(): Set<string> {
 }
 
 export async function getViewerEmail(): Promise<string | null> {
+  const sessionEmail = await getOrganizerSessionEmail();
+  if (sessionEmail) return sessionEmail;
+
   const h = await headers();
   const identity = await getIdentity({ headers: h });
   if (!identity.verified) return null;

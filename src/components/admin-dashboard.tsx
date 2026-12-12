@@ -11,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { OrganizerLogin } from "@/components/organizer-login";
 
 interface Participant {
   id: string;
@@ -22,7 +23,15 @@ interface Participant {
   lastSyncedAt: string | null;
 }
 
-export function AdminDashboard({ isOrganizer }: { isOrganizer: boolean }) {
+export function AdminDashboard({
+  isOrganizer,
+  viewerEmail,
+  loginConfigured,
+}: {
+  isOrganizer: boolean;
+  viewerEmail: string | null;
+  loginConfigured: boolean;
+}) {
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [logs, setLogs] = useState<
     Array<{
@@ -82,29 +91,35 @@ export function AdminDashboard({ isOrganizer }: { isOrganizer: boolean }) {
     await load();
   }
 
+  async function logout() {
+    await fetch("/api/admin/logout", { method: "POST" });
+    window.location.reload();
+  }
+
   if (!isOrganizer) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Organizer access required</CardTitle>
-        </CardHeader>
-        <CardContent className="text-sm text-muted-foreground">
-          Sign in with a Cursor account whose email is listed in the{" "}
-          <code>ORGANIZER_EMAILS</code> app secret. Club leads can run approvals,
-          inspect sync errors, and trigger manual synchronization from here.
-        </CardContent>
-      </Card>
-    );
+    return <OrganizerLogin loginConfigured={loginConfigured} />;
   }
 
   return (
     <div className="space-y-6">
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between gap-4">
-          <CardTitle>League operations</CardTitle>
-          <Button onClick={runSync} disabled={loading}>
-            Run full sync
-          </Button>
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-4">
+          <div>
+            <CardTitle>League operations</CardTitle>
+            {viewerEmail && (
+              <p className="text-sm font-normal text-muted-foreground">
+                Signed in as {viewerEmail}
+              </p>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={runSync} disabled={loading}>
+              Run full sync
+            </Button>
+            <Button variant="outline" onClick={() => void logout()} disabled={loading}>
+              Sign out
+            </Button>
+          </div>
         </CardHeader>
         {message && (
           <CardContent className="pt-0 text-sm text-muted-foreground">{message}</CardContent>
