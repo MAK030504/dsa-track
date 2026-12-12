@@ -2,6 +2,7 @@ import { z } from "zod";
 import { verifyPublicRepository } from "@/lib/github";
 import { normalizePhoneNumber } from "@/lib/phone";
 import { assertSameOriginMutation } from "@/lib/request-guard";
+import { notifyOrganizersNewRegistration } from "@/lib/registration-notify";
 import {
   createParticipant,
   ensureProblemsCatalog,
@@ -87,7 +88,7 @@ export async function POST(request: Request) {
     );
   }
 
-  await createParticipant({
+  const participant = await createParticipant({
     fullName: data.fullName,
     displayName: data.displayName,
     email: data.email.toLowerCase(),
@@ -96,6 +97,10 @@ export async function POST(request: Request) {
     repositoryUrl: data.repositoryUrl,
     experienceLevel: data.experienceLevel,
     registrationStatus: "pending",
+  });
+
+  void notifyOrganizersNewRegistration(participant).catch((err) => {
+    console.error("registration notification failed", err);
   });
 
   return Response.json({
