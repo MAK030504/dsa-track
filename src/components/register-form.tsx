@@ -29,6 +29,7 @@ export function RegisterForm() {
       fullName: String(form.get("fullName") ?? ""),
       displayName: String(form.get("displayName") ?? ""),
       email: String(form.get("email") ?? ""),
+      phone: String(form.get("phone") ?? ""),
       githubUsername: String(form.get("githubUsername") ?? ""),
       repositoryUrl: String(form.get("repositoryUrl") ?? ""),
       experienceLevel,
@@ -71,6 +72,20 @@ export function RegisterForm() {
       <div className="space-y-2">
         <Label htmlFor="email">Email</Label>
         <Input id="email" name="email" type="email" required placeholder="you@example.com" />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="phone">WhatsApp number</Label>
+        <Input
+          id="phone"
+          name="phone"
+          type="tel"
+          required
+          autoComplete="tel"
+          placeholder="+92 300 1234567 or 0300 1234567"
+        />
+        <p className="text-xs text-muted-foreground">
+          We use this to add you to the league WhatsApp group after approval.
+        </p>
       </div>
       <div className="space-y-2">
         <Label htmlFor="githubUsername">GitHub username</Label>

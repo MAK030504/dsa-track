@@ -33,10 +33,11 @@ export default function PrivacyPage() {
         <h2 className="text-lg font-semibold">2. What we collect</h2>
         <p>
           <strong>Participants (registration).</strong> When you register, we
-          store the information you submit: name, display name, email, GitHub
-          username, public repository
-          URL, and experience level. We use this to identify you on the
-          leaderboard and sync progress from your public GitHub repository.
+          store the information you submit: name, display name, email,{" "}
+          <strong>WhatsApp phone number</strong>, GitHub username, public
+          repository URL, and experience level. We use this to identify you on the
+          leaderboard, sync progress from your public GitHub repository, and add
+          approved participants to the league WhatsApp group operated by the club.
         </p>
         <p>
           <strong>Progress data.</strong> We read your{" "}

@@ -18,6 +18,7 @@ interface Participant {
   id: string;
   displayName: string;
   email: string;
+  phone: string;
   githubUsername: string;
   repositoryUrl: string;
   registrationStatus: string;
@@ -141,6 +142,7 @@ export function AdminDashboard({
             <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
+                <TableHead>WhatsApp</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Repository</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
@@ -152,6 +154,20 @@ export function AdminDashboard({
                   <TableCell>
                     <div className="font-medium">{p.displayName}</div>
                     <div className="text-xs text-muted-foreground">{p.email}</div>
+                  </TableCell>
+                  <TableCell className="text-sm whitespace-nowrap">
+                    {p.phone ? (
+                      <a
+                        href={`https://wa.me/${p.phone.replace(/\D/g, "")}`}
+                        className="text-primary underline"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {p.phone}
+                      </a>
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
                   </TableCell>
                   <TableCell>{p.registrationStatus}</TableCell>
                   <TableCell className="max-w-[200px] truncate text-xs">

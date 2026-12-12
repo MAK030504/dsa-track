@@ -17,6 +17,7 @@ export interface ParticipantRow {
   fullName: string;
   displayName: string;
   email: string;
+  phone: string;
   githubUsername: string;
   repositoryUrl: string;
   experienceLevel: string;

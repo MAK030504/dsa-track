@@ -33,6 +33,7 @@ export const participants = pgTable("participants", {
   fullName: text("full_name").notNull(),
   displayName: text("display_name").notNull(),
   email: text("email").notNull().unique(),
+  phone: text("phone").notNull().default(""),
   githubUsername: text("github_username").notNull(),
   repositoryUrl: text("repository_url").notNull(),
   experienceLevel: text("experience_level").notNull(),

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { verifyPublicRepository } from "@/lib/github";
+import { normalizePhoneNumber } from "@/lib/phone";
 import { assertSameOriginMutation } from "@/lib/request-guard";
 import {
   createParticipant,
@@ -11,6 +12,10 @@ const schema = z.object({
   fullName: z.string().min(2).max(120),
   displayName: z.string().min(1).max(80),
   email: z.string().email().max(200),
+  phone: z
+    .string()
+    .min(10, "Enter a valid phone number (include country code or 03xx for Pakistan).")
+    .max(25),
   githubUsername: z
     .string()
     .regex(/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/)
@@ -39,6 +44,16 @@ export async function POST(request: Request) {
   }
 
   const data = parsed.data;
+  const phone = normalizePhoneNumber(data.phone);
+  if (!phone) {
+    return Response.json(
+      {
+        error:
+          "Enter a valid WhatsApp number (e.g. +92 300 1234567 or 0300 1234567).",
+      },
+      { status: 400 },
+    );
+  }
 
   if (
     !data.repositoryUrl
@@ -76,6 +91,7 @@ export async function POST(request: Request) {
     fullName: data.fullName,
     displayName: data.displayName,
     email: data.email.toLowerCase(),
+    phone,
     githubUsername: data.githubUsername,
     repositoryUrl: data.repositoryUrl,
     experienceLevel: data.experienceLevel,
@@ -84,6 +100,6 @@ export async function POST(request: Request) {
 
   return Response.json({
     message:
-      "Registration received. A club organizer will approve your entry before it appears on the leaderboard.",
+      "Registration received. A club organizer will approve your entry before it appears on the leaderboard. We'll use your number to add you to the league WhatsApp group.",
   });
 }
