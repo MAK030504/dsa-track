@@ -12,7 +12,7 @@ export default function RegisterPage() {
           leaderboard.
         </p>
       </div>
-      <Card>
+      <Card className="border-border/80 shadow-md">
         <CardHeader>
           <CardTitle>Participant registration</CardTitle>
           <CardDescription>

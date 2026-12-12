@@ -1,10 +1,10 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { signInWithGoogle } from "@/app/admin/actions";
+import { GoogleSignInButton } from "@/components/google-sign-in-button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function OrganizerLogin({
   googleConfigured,
@@ -15,52 +15,44 @@ export function OrganizerLogin({
   const error = searchParams.get("error");
   const errorMessage =
     error === "AccessDenied"
-      ? "Your Google account is not on the organizer list."
+      ? "This Google account is not authorized for organizer access."
       : error === "Configuration"
-        ? "Sign-in is misconfigured on the server (check AUTH_SECRET and Google OAuth env vars)."
+        ? "Sign-in is temporarily unavailable. Please try again later or contact the club team."
         : error
-          ? `Sign-in failed (${error}).`
+          ? "We could not complete sign-in. Please try again."
           : null;
 
   return (
-    <Card className="max-w-md">
-      <CardHeader>
-        <CardTitle>Organizer sign-in</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4 text-sm text-muted-foreground">
-        {errorMessage && (
-          <Alert variant="destructive">
-            <AlertDescription>
-              {errorMessage}{" "}
-              {error === "AccessDenied" && (
-                <>
-                  Ask a club lead to add your email to{" "}
-                  <code>ORGANIZER_EMAILS</code>.
-                </>
-              )}
-            </AlertDescription>
-          </Alert>
-        )}
-        {!googleConfigured ? (
-          <p>
-            Google sign-in is not configured yet. Set <code>AUTH_GOOGLE_ID</code>,{" "}
-            <code>AUTH_GOOGLE_SECRET</code>, and <code>AUTH_SECRET</code> in the
-            environment (see <code>docs/phase4-organizer-auth.md</code>).
-          </p>
-        ) : (
-          <>
-            <p>
-              Sign in with Google using an email listed in{" "}
-              <code>ORGANIZER_EMAILS</code> (any domain).
+    <div className="flex justify-center py-8">
+      <Card className="w-full max-w-md border-border/80 shadow-md">
+        <CardHeader className="text-center">
+          <CardTitle className="text-xl">Organizer access</CardTitle>
+          <CardDescription>
+            For Microsoft Club leads managing registrations and sync.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {errorMessage && (
+            <Alert variant="destructive">
+              <AlertDescription>
+                {errorMessage}
+                {error === "AccessDenied" &&
+                  " Ask an existing club lead to grant you access."}
+              </AlertDescription>
+            </Alert>
+          )}
+          {!googleConfigured ? (
+            <p className="text-center text-sm text-muted-foreground">
+              Sign-in is not available right now. Contact the team running this
+              site.
             </p>
+          ) : (
             <form action={signInWithGoogle}>
-              <Button type="submit" className="w-full">
-                Continue with Google
-              </Button>
+              <GoogleSignInButton />
             </form>
-          </>
-        )}
-      </CardContent>
-    </Card>
+          )}
+        </CardContent>
+      </Card>
+    </div>
   );
 }

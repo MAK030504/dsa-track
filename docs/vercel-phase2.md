@@ -1,6 +1,6 @@
 # Phase 2 — Deploy on Vercel
 
-**Live production:** https://dsa-track-nine.vercel.app  
+**Live production:** https://dsa.mlsaclubgiki.tech (also https://dsa-track-nine.vercel.app)  
 **Vercel project:** `dsa-track` (`prj_QlhMFBBrKRdaycowJIOVDLNheCTI`) on team **mustafa-avais-kamals-projects**
 
 Production build verified locally (`npm run build`). Env vars are set on Vercel; GitHub Actions secrets `LEAGUE_SYNC_URL` and `SYNC_CRON_SECRET` are configured (Phase 3).

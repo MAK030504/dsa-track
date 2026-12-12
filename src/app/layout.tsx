@@ -31,8 +31,8 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen antialiased`}
       >
         <SiteHeader />
-        <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
-        <footer className="mx-auto max-w-6xl space-y-2 px-4 pb-10 text-center text-xs text-muted-foreground">
+        <main className="mx-auto max-w-6xl px-4 py-8 sm:py-10">{children}</main>
+        <footer className="mx-auto max-w-6xl space-y-2 border-t border-border/60 px-4 py-8 text-center text-xs text-muted-foreground">
           <p>
             Practise on NeetCode. Build your portfolio on GitHub. Compete on the
             league leaderboard.

@@ -18,9 +18,9 @@ export async function HomeLeaderboard() {
   return (
     <>
       <SampleDataBanner show={usingSampleData()} />
-      <Card>
+      <Card className="border-border/80 shadow-sm">
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Sync status</CardTitle>
+          <CardTitle className="text-base font-medium">Sync status</CardTitle>
           <CardDescription>
             Last successful league sync:{" "}
             <span className="font-medium text-foreground">
@@ -34,7 +34,7 @@ export async function HomeLeaderboard() {
         </CardHeader>
       </Card>
       <Tabs defaultValue="overall" className="space-y-4">
-        <TabsList>
+        <TabsList className="bg-muted/80">
           <TabsTrigger value="overall">Overall</TabsTrigger>
           <TabsTrigger value="weekly">This week</TabsTrigger>
           <TabsTrigger value="problems">By problems solved</TabsTrigger>

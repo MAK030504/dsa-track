@@ -40,7 +40,7 @@ export function LeaderboardTable({
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <div className="overflow-x-auto rounded-xl border border-border/80 bg-card shadow-sm">
       <Table>
         <TableHeader>
           <TableRow>
