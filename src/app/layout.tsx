@@ -19,10 +19,6 @@ export const metadata: Metadata = {
   title: "MS Club GIKI — DSA Practice League",
   description:
     "Automated NeetCode + GitHub progress tracking and leaderboard for Microsoft Club GIKI.",
-  icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
-    apple: [{ url: "/apple-icon.png", type: "image/png" }],
-  },
 };
 
 export default function RootLayout({
