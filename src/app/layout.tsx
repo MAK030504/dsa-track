@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
@@ -31,9 +32,20 @@ export default function RootLayout({
       >
         <SiteHeader />
         <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
-        <footer className="mx-auto max-w-6xl px-4 pb-10 text-center text-xs text-muted-foreground">
-          Practise on NeetCode. Build your portfolio on GitHub. Compete on the
-          league leaderboard.
+        <footer className="mx-auto max-w-6xl space-y-2 px-4 pb-10 text-center text-xs text-muted-foreground">
+          <p>
+            Practise on NeetCode. Build your portfolio on GitHub. Compete on the
+            league leaderboard.
+          </p>
+          <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/terms" className="underline underline-offset-2 hover:text-foreground">
+              Terms of Use
+            </Link>
+          </p>
         </footer>
       </body>
     </html>
