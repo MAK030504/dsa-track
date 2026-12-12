@@ -10,6 +10,7 @@ Participant **registration** still requires `@giki.edu.pk` on `/register`; that 
 | --- | --- | --- |
 | `ORGANIZER_EMAILS` | Yes | Comma-separated allowlist, e.g. `lead@gmail.com,vice@outlook.com` |
 | `AUTH_SECRET` | Yes | Random string; `openssl rand -base64 32` |
+| `AUTH_URL` | Yes (custom domain) | `https://dsa.mlsaclubgiki.tech` on Vercel |
 | `AUTH_GOOGLE_ID` | Yes | Google OAuth client ID |
 | `AUTH_GOOGLE_SECRET` | Yes | Google OAuth client secret |
 | `SYNC_CRON_SECRET` | Yes (cron only) | GitHub Actions → `/api/sync` — not used for human login |
@@ -19,10 +20,10 @@ Participant **registration** still requires `@giki.edu.pk` on `/register`; that 
 1. [Google Cloud Console](https://console.cloud.google.com/) → APIs & Services → **Credentials**.
 2. **Create OAuth client** → Web application.
 3. **Authorized JavaScript origins**
-   - `https://dsa-track-nine.vercel.app`
+   - `https://dsa.mlsaclubgiki.tech`
    - `http://127.0.0.1:4317` (local)
 4. **Authorized redirect URIs**
-   - `https://dsa-track-nine.vercel.app/api/auth/callback/google`
+   - `https://dsa.mlsaclubgiki.tech/api/auth/callback/google`
    - `http://127.0.0.1:4317/api/auth/callback/google`
 5. Copy **Client ID** and **Client secret** into Vercel as `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET`.
 

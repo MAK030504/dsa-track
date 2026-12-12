@@ -4,11 +4,13 @@ import { organizerEmailAllowlist } from "@/lib/organizer-allowlist";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
-  providers: [Google],
-  pages: {
-    signIn: "/admin",
-    error: "/admin",
-  },
+  secret: process.env.AUTH_SECRET,
+  providers: [
+    Google({
+      clientId: process.env.AUTH_GOOGLE_ID,
+      clientSecret: process.env.AUTH_GOOGLE_SECRET,
+    }),
+  ],
   callbacks: {
     signIn({ profile }) {
       const email = profile?.email?.trim().toLowerCase();

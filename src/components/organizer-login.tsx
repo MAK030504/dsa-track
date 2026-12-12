@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { signInWithGoogle } from "@/app/admin/actions";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export function OrganizerLogin({
@@ -12,6 +13,14 @@ export function OrganizerLogin({
 }) {
   const searchParams = useSearchParams();
   const error = searchParams.get("error");
+  const errorMessage =
+    error === "AccessDenied"
+      ? "Your Google account is not on the organizer list."
+      : error === "Configuration"
+        ? "Sign-in is misconfigured on the server (check AUTH_SECRET and Google OAuth env vars)."
+        : error
+          ? `Sign-in failed (${error}).`
+          : null;
 
   return (
     <Card className="max-w-md">
@@ -19,11 +28,16 @@ export function OrganizerLogin({
         <CardTitle>Organizer sign-in</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4 text-sm text-muted-foreground">
-        {error === "AccessDenied" && (
+        {errorMessage && (
           <Alert variant="destructive">
             <AlertDescription>
-              Your Google account is not on the organizer list. Ask a club lead to
-              add your email to <code>ORGANIZER_EMAILS</code> on the server.
+              {errorMessage}{" "}
+              {error === "AccessDenied" && (
+                <>
+                  Ask a club lead to add your email to{" "}
+                  <code>ORGANIZER_EMAILS</code>.
+                </>
+              )}
             </AlertDescription>
           </Alert>
         )}
@@ -39,16 +53,11 @@ export function OrganizerLogin({
               Sign in with Google using an email listed in{" "}
               <code>ORGANIZER_EMAILS</code> (any domain).
             </p>
-            <Button
-              type="button"
-              className="w-full"
-              onClick={() => {
-                window.location.href =
-                  "/api/auth/signin/google?callbackUrl=/admin";
-              }}
-            >
-              Continue with Google
-            </Button>
+            <form action={signInWithGoogle}>
+              <Button type="submit" className="w-full">
+                Continue with Google
+              </Button>
+            </form>
           </>
         )}
       </CardContent>
