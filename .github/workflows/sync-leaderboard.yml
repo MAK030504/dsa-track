@@ -1,0 +1,24 @@
+name: Sync DSA Practice League
+
+on:
+  schedule:
+    # Every 45 minutes (GitHub Actions minimum granularity is 5 min)
+    - cron: "*/45 * * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger hosted sync
+        env:
+          LEAGUE_SYNC_URL: ${{ secrets.LEAGUE_SYNC_URL }}
+          SYNC_CRON_SECRET: ${{ secrets.SYNC_CRON_SECRET }}
+        run: |
+          if [ -z "$LEAGUE_SYNC_URL" ] || [ -z "$SYNC_CRON_SECRET" ]; then
+            echo "Set LEAGUE_SYNC_URL (e.g. https://your-app/api/sync) and SYNC_CRON_SECRET repository secrets."
+            exit 1
+          fi
+          curl -fsS -X POST "$LEAGUE_SYNC_URL" \
+            -H "Authorization: Bearer $SYNC_CRON_SECRET" \
+            -H "Content-Type: application/json"
