@@ -35,27 +35,46 @@ export function RegisterForm() {
       experienceLevel,
     };
 
+    const formEl = e.currentTarget;
+
     try {
       const res = await fetch("/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const data = (await res.json()) as { message?: string; error?: string };
+
+      let data: { message?: string; error?: string } = {};
+      const text = await res.text();
+      if (text) {
+        try {
+          data = JSON.parse(text) as { message?: string; error?: string };
+        } catch {
+          setStatus("error");
+          setMessage(
+            "We got an unexpected response from the server. If you already clicked submit, do not try again—your email may already be registered.",
+          );
+          return;
+        }
+      }
+
       if (!res.ok) {
         setStatus("error");
         setMessage(data.error ?? "Registration failed.");
         return;
       }
+
       setStatus("success");
       setMessage(
         data.message ??
           "Registration submitted. You will appear after organizer approval.",
       );
-      e.currentTarget.reset();
+      formEl.reset();
     } catch {
       setStatus("error");
-      setMessage("Network error. Try again.");
+      setMessage(
+        "We lost connection before the page got a confirmation. Your signup may still have gone through—do not submit again with the same email. Wait for organizer approval or contact the club if unsure.",
+      );
     }
   }
 

@@ -1,13 +1,10 @@
+import { after } from "next/server";
 import { z } from "zod";
 import { verifyPublicRepository } from "@/lib/github";
 import { normalizePhoneNumber } from "@/lib/phone";
 import { assertSameOriginMutation } from "@/lib/request-guard";
 import { notifyOrganizersNewRegistration } from "@/lib/registration-notify";
-import {
-  createParticipant,
-  ensureProblemsCatalog,
-  getParticipantByEmail,
-} from "@/lib/store";
+import { createParticipant, getParticipantByEmail } from "@/lib/store";
 
 const schema = z.object({
   fullName: z.string().min(2).max(120),
@@ -78,12 +75,13 @@ export async function POST(request: Request) {
     );
   }
 
-  await ensureProblemsCatalog();
-
   const existing = await getParticipantByEmail(data.email);
   if (existing) {
     return Response.json(
-      { error: "This email is already registered." },
+      {
+        error:
+          "This email is already registered. If your first attempt showed an error, you are still on the list—wait for organizer approval.",
+      },
       { status: 409 },
     );
   }
@@ -99,8 +97,10 @@ export async function POST(request: Request) {
     registrationStatus: "pending",
   });
 
-  void notifyOrganizersNewRegistration(participant).catch((err) => {
-    console.error("registration notification failed", err);
+  after(() => {
+    void notifyOrganizersNewRegistration(participant).catch((err) => {
+      console.error("registration notification failed", err);
+    });
   });
 
   return Response.json({
